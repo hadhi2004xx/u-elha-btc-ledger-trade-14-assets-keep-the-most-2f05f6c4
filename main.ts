@@ -74,7 +74,16 @@ function decide(line: string): string {
   // the asset had no candle at the next step, so the order was rejected
   // and nothing changed.
   if (s.pending !== null) {
-    if (now === s.pending.t + STEP_MS) s.held = s.pending.side === 'buy';
+    if (now === s.pending.t + STEP_MS) {
+      s.held = s.pending.side === 'buy';
+      // A buy fills at this candle's open: that is the price actually
+      // paid, so the trailing-stop peak starts there, not at the decision
+      // candle's close (the close that follows can only raise it, below).
+      if (s.held) {
+        const openPrice = BigInt(open);
+        if (openPrice > 0n) s.peak = openPrice;
+      }
+    }
     s.pending = null;
   }
   if (s.held && closePrice > s.peak) s.peak = closePrice;

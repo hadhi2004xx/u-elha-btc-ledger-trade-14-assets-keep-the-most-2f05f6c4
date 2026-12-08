@@ -7,6 +7,9 @@
    the first step, with no warmup: the practice window's whole rally is
    captured, and no signal is needed to get in.
 2. **Hold.** While a position is held, track its peak close since entry.
+   The peak starts at the price actually paid: the buy fills at the next
+   candle's open, so the baseline is that open (the close that follows can
+   only raise it), not the decision candle's close.
 3. **Trailing stop (the only exit).** Sell 100% when the close falls more
    than 5% below the peak close (`close * 20 < peak * 19`, exact integer
    math). One exit per asset, no re-entry: in a 72-hour window, buying
